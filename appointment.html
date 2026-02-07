@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CVTI - TechAcademy Login</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Responsive Layout Container */
+        .login-container {
+            display: flex;
+            flex-direction: column; /* Stack vertically by default */
+            flex: 1;
+            width: 100%;
+        }
+
+        @media (min-width: 992px) {
+            .login-container {
+                flex-direction: row; /* Side-by-side on desktop */
+                min-height: calc(100vh - 75px);
+            }
+        }
+
+        .slider-section {
+            flex: 1.5;
+            position: relative;
+            display: none; /* Hidden on mobile */
+            overflow: hidden;
+            min-height: 400px;
+        }
+
+        @media (min-width: 992px) {
+            .slider-section { display: block; }
+        }
+
+        .carousel, .carousel-inner, .carousel-item { height: 100%; }
+
+        .carousel-item {
+            background-size: cover;
+            background-position: center;
+            transition: transform 10s linear;
+        }
+
+        .carousel-item.active { transform: scale(1.1); }
+
+        .img-1 { background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1920&auto=format&fit=crop'); }
+        .img-2 { background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1920&auto=format&fit=crop'); }
+
+        .carousel-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.2));
+        }
+
+        .slider-overlay {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+            color: white;
+            z-index: 10;
+            max-width: 80%;
+        }
+
+        .form-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+            background: #ffffff;
+        }
+
+        .login-card { width: 100%; max-width: 400px; }
+
+        .input-group {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .input-group-text { background: transparent; border: none; color: #94a3b8; }
+        .form-control { background: transparent; border: none; padding: 14px; }
+        
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            border: none;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: var(--dark);
+            color: #94a3b8;
+            padding: 40px 0 20px;
+        }
+
+        .footer-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-link:hover { color: var(--primary); }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="d-flex align-items-center text-decoration-none">
+                <i class="bi bi-cpu-fill text-primary fs-3 me-2"></i>
+                <span class="fw-bold fs-4 text-dark">TechAcademy</span>
+            </a>
+            
+            <button class="navbar-toggler d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+
+            <nav class="collapse d-md-flex align-items-center" id="navbarNav">
+                <div class="d-flex flex-column flex-md-row align-items-center bg-white p-3 p-md-0">
+                    <a href="index.html" class="mx-3 my-2 my-md-0 text-dark text-decoration-none small fw-bold">HOME</a>
+                    <a href="courses.html" class="mx-3 my-2 my-md-0 text-dark text-decoration-none small fw-bold">COURSES</a>
+                    <a href="about.html" class="btn btn-primary btn-sm px-4 mx-3 my-2 my-md-0">About us</a>
+                    <a href="https://web.facebook.com/people/Coreskills-Vocational-Institute/61579339687012/" target="_blank" class="text-primary fs-5 ms-2">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <div class="slider-section">
+            <div id="techCarousel" class="carousel slide carousel-fade h-100" data-bs-ride="carousel">
+                <div class="carousel-inner h-100">
+                    <div class="carousel-item active h-100 img-1">
+                        <div class="slider-overlay">
+                            <span class="badge bg-primary mb-3">WEB DEVELOPMENT</span>
+                            <h1 class="display-4 fw-bold">Build The Future.</h1>
+                            <p class="lead text-light">From Front-end to Back-end, master the code that powers the modern web.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item h-100 img-2">
+                        <div class="slider-overlay">
+                            <span class="badge bg-success mb-3">DATA & DATABASE</span>
+                            <h1 class="display-4 fw-bold">Manage The Data.</h1>
+                            <p class="lead text-light">Become an expert in SQL and Data architecture.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="login-card">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-dark">Student Login</h3>
+                    <p class="text-muted small">CVTI Vocational Training Portal</p>
+                </div>
+
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">STUDENT ID</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" class="form-control" placeholder="STU-00123" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">PASSWORD</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rem">
+                            <label class="form-check-label small text-muted" for="rem">Remember me</label>
+                        </div>
+                        <a href="#" class="small text-decoration-none fw-bold">Forgot?</a>
+                    </div>
+
+                    <button type="submit" class="btn-submit">LOGIN NOW</button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <a href="https://web.facebook.com/people/Coreskills-Vocational-Institute/61579339687012/" target="_blank" class="social-icon mb-3">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <p class="text-muted small">Need an account? <a href="contact.html" class="text-primary fw-bold text-decoration-none">Contact Admissions</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <h5 class="text-white fw-bold mb-3">TechAcademy</h5>
+                    <p class="small">CoreSkills Vocational Training Institute (CVTI). Empowering the next generation of Liberian tech leaders.</p>
+                </div>
+                <div class="col-md-6 col-lg-2 offset-lg-2">
+                    <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="footer-link">Home</a></li>
+                        <li><a href="#" class="footer-link">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <h6 class="text-white fw-bold mb-3">Contact Us</h6>
+                    <p class="small mb-1"><i class="bi bi-geo-alt me-2"></i>Lower Margibi County, Liberia</p>
+                    <p class="small mb-1"><i class="bi bi-telephone me-2"></i>0775 773 618 / 0771 637 437</p>
+                </div>
+            </div>
+            <hr class="mt-4 border-secondary opacity-25">
+            <div class="text-center small">
+                &copy; 2026 CoreSkills Vocational Training Institute (CVTI).
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
